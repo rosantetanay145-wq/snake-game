@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="一个有趣的贪吃蛇网页游戏，支持玩家ID和排行榜功能">
+  <title>贪吃蛇游戏</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- 游戏头部 -->
+    <header class="game-header">
+      <h1 class="game-header__title">贪吃蛇游戏</h1>
+    </header>
+
+    <!-- 游戏主区域 -->
+    <main class="game-main">
+      <!-- 开始界面 -->
+      <section id="start-screen" class="screen screen--start">
+        <div class="start-panel">
+          <h2 class="start-panel__title">准备好了吗？</h2>
+          <div class="start-panel__input-group">
+            <label for="player-id" class="start-panel__label">玩家ID：</label>
+            <input
+              type="text"
+              id="player-id"
+              class="start-panel__input"
+              placeholder="请输入3-20位字符（字母、数字、下划线）"
+              maxlength="20"
+            >
+            <p id="id-error" class="start-panel__error"></p>
+          </div>
+          <button id="start-btn" class="btn btn--primary">开始游戏</button>
+        </div>
+      </section>
+
+      <!-- 游戏界面 -->
+      <section id="game-screen" class="screen screen--game" hidden>
+        <div class="game-info">
+          <div class="game-info__player">
+            <span class="game-info__label">玩家：</span>
+            <span id="current-player" class="game-info__value"></span>
+          </div>
+          <div class="game-info__score">
+            <span class="game-info__label">分数：</span>
+            <span id="current-score" class="game-info__value">0</span>
+          </div>
+        </div>
+        <div class="game-board">
+          <canvas id="game-canvas" class="game-board__canvas"></canvas>
+          <div id="pause-overlay" class="game-board__overlay" hidden>
+            <p class="game-board__message">游戏暂停</p>
+          </div>
+        </div>
+        <div class="game-controls">
+          <button id="pause-btn" class="btn btn--secondary">暂停</button>
+          <button id="quit-btn" class="btn btn--danger">退出</button>
+        </div>
+      </section>
+
+      <!-- 游戏结束界面 -->
+      <section id="game-over-screen" class="screen screen--game-over" hidden>
+        <div class="game-over-panel">
+          <h2 class="game-over-panel__title">游戏结束</h2>
+          <div class="game-over-panel__stats">
+            <p class="game-over-panel__stat">
+              <span class="game-over-panel__label">最终分数：</span>
+              <span id="final-score" class="game-over-panel__value"></span>
+            </p>
+            <p class="game-over-panel__stat">
+              <span class="game-over-panel__label">本次排名：</span>
+              <span id="final-rank" class="game-over-panel__value"></span>
+            </p>
+          </div>
+          <div class="game-over-panel__actions">
+            <button id="restart-btn" class="btn btn--primary">再来一局</button>
+            <button id="home-btn" class="btn btn--secondary">返回首页</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 排行榜 -->
+      <aside class="leaderboard">
+        <h3 class="leaderboard__title">排行榜 TOP 10</h3>
+        <ol id="leaderboard-list" class="leaderboard__list">
+          <!-- 动态生成 -->
+          <li class="leaderboard__empty">暂无数据</li>
+        </ol>
+      </aside>
+    </main>
+
+    <!-- 游戏底部 -->
+    <footer class="game-footer">
+      <p class="game-footer__text">使用方向键控制蛇的移动</p>
+    </footer>
+  </div>
+
+  <!-- 脚本加载 -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

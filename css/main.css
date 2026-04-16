@@ -1,0 +1,295 @@
+/**
+ * @file main.css
+ * @description 主样式文件
+ * @created 2026-04-16
+ */
+
+/* ============================================
+   应用布局
+   ============================================ */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-gray-100);
+}
+
+/* ============================================
+   游戏头部
+   ============================================ */
+.game-header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-white);
+  padding: var(--spacing-4) var(--spacing-6);
+  box-shadow: var(--shadow-md);
+}
+
+.game-header__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   游戏主区域
+   ============================================ */
+.game-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 1;
+  padding: var(--spacing-6) var(--spacing-4);
+  gap: var(--spacing-6);
+}
+
+/* ============================================
+   屏幕容器
+   ============================================ */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   开始面板
+   ============================================ */
+.start-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-6);
+  background-color: var(--color-white);
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-2xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+}
+
+.start-panel__title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-gray-800);
+  text-align: center;
+}
+
+.start-panel__input-group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--spacing-2);
+}
+
+.start-panel__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-gray-600);
+}
+
+.start-panel__input {
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  border: 2px solid var(--color-gray-300);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-base);
+  transition: var(--transition-colors);
+}
+
+.start-panel__input:hover {
+  border-color: var(--color-gray-400);
+}
+
+.start-panel__input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+.start-panel__input::placeholder {
+  color: var(--color-gray-400);
+}
+
+.start-panel__error {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  min-height: 1.25rem;
+}
+
+/* ============================================
+   游戏信息面板
+   ============================================ */
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: var(--game-board-width);
+  background-color: var(--color-white);
+  padding: var(--spacing-4) var(--spacing-6);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-info__player,
+.game-info__score {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.game-info__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  font-weight: var(--font-weight-medium);
+}
+
+.game-info__value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-800);
+}
+
+/* ============================================
+   游戏画布
+   ============================================ */
+.game-board {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-game-bg);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.game-board__canvas {
+  display: block;
+  background-color: var(--color-game-bg);
+}
+
+.game-board__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.game-board__message {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   游戏控制按钮
+   ============================================ */
+.game-controls {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+/* ============================================
+   游戏结束面板
+   ============================================ */
+.game-over-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-6);
+  background-color: var(--color-white);
+  padding: var(--spacing-8);
+  border-radius: var(--border-radius-2xl);
+  box-shadow: var(--shadow-xl);
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-over-panel__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-800);
+  text-align: center;
+}
+
+.game-over-panel__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  width: 100%;
+  padding: var(--spacing-4);
+  background-color: var(--color-gray-100);
+  border-radius: var(--border-radius-lg);
+}
+
+.game-over-panel__stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-over-panel__label {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-600);
+}
+
+.game-over-panel__value {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+.game-over-panel__actions {
+  display: flex;
+  gap: var(--spacing-4);
+  width: 100%;
+}
+
+/* ============================================
+   游戏底部
+   ============================================ */
+.game-footer {
+  background-color: var(--color-gray-800);
+  color: var(--color-gray-300);
+  padding: var(--spacing-4);
+  text-align: center;
+}
+
+.game-footer__text {
+  font-size: var(--font-size-sm);
+}
